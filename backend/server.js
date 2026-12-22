@@ -16,6 +16,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Ignore browser favicon noise on API host
+app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
+
+// Ensure MongoDB is connected before handling API requests
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        res.status(500).json({ message: "Database connection failed", error: error.message });
+    }
+});
+
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
@@ -26,20 +39,25 @@ app.get("/", (req, res) => {
     res.send("Deskside E-commerce Backend Running Successfully!");
 });
 
-// Start Server
-const PORT = process.env.PORT || 5000;
+// Export Express app for Vercel serverless runtime
+module.exports = app;
 
-const startServer = async () => {
-    try {
-        await connectDB();
+// Start local server only when not running on Vercel
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
-};
+    const startServer = async () => {
+        try {
+            await connectDB();
 
-startServer();
+            app.listen(PORT, () => {
+                console.log(`Server running at http://localhost:${PORT}`);
+            });
+        } catch (error) {
+            console.error("Server startup failed:", error.message);
+            process.exit(1);
+        }
+    };
+
+    startServer();
+}
