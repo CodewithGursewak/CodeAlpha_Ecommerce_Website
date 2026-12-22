@@ -1,7 +1,6 @@
 // Store page (index.html)
 (function(){
 if(!mountLayout()) return;
-const API_URL = "http://localhost:5000/api";
 
 async function testBackendConnection() {
     try {

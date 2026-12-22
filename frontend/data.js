@@ -83,7 +83,7 @@ const shipping=sub=>(sub===0||sub>=SHIP_FREE)?0:SHIP_FEE;
 const stockOf=p=>{const s=read("ds-stock",{});return s[p.id]!==undefined?s[p.id]:p.stock};
 const addStock=(id,d)=>{const s=read("ds-stock",{});s[id]=stockOf(byId(id))+d;write("ds-stock",s)};
 
-const API_URL="http://localhost:5000/api";
+const API_URL=(location.hostname==="localhost"||location.hostname==="127.0.0.1"||location.protocol==="file:")?"http://localhost:5000/api":"/api";
 
 // ===== accounts (backed by MongoDB API + local session cache) =====
 const Auth={
