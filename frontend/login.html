@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deskside – Log in or create an account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="brand">
+    <div class="logo"><span>Desk</span>side</div>
+    <h1>Good tools make long days lighter.</h1>
+    <p>Log in to see the shop, save your favorites and keep your cart across visits.</p>
+    <ul>
+      <li>Free shipping over $50</li>
+      <li>30-day returns</li>
+      <li>Ships in 2 days</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabLogin" aria-selected="true">Log in</button>
+      <button role="tab" id="tabRegister" aria-selected="false">Create account</button>
+    </div>
+
+    <form id="form" novalidate>
+      <label id="nameRow" hidden>Your name
+        <input id="name" type="text" autocomplete="name" placeholder="Aman Singh">
+      </label>
+      <label>Email
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <span class="pw">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+          <button type="button" id="eye" aria-label="Show password">Show</button>
+        </span>
+      </label>
+      <p id="err" class="err" role="alert"></p>
+      <button class="submit" id="submit" type="submit">Log in</button>
+    </form>
+
+    <p class="switch" id="switch">New here? <button type="button" id="goRegister">Create an account</button></p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
